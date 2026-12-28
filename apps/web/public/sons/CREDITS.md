@@ -2,7 +2,7 @@
 
 Toutes les boucles de ce dossier sont sous licence **CC0** (domaine public) : aucune attribution n'est exigée. Les auteurs sont cités par courtoisie.
 
-Chaque son existe en deux formats : `.m4a` (AAC) et `.webm` (Opus), pour que chaque navigateur en lise un.
+Chaque son est au format `.m4a` (AAC), lu par les navigateurs courants.
 
 Les boucles ont été découpées et fondues en boucle avec `ffmpeg` (fondu de 2 s entre la fin et le début). Les sources courtes (vagues, feu, vent) ont été répétées avant ce découpage.
 

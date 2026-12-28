@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { basculerLecture, creerMoteur, Lecteur, type Melange } from "lecteur";
+import { basculerLecture, creerMoteur, Lecteur, MELANGE_VIDE, type Melange } from "lecteur";
 import "lecteur/lecteur.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
-import { chargerMelange, enregistrerMelange } from "./persistance";
+import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
 import { SONS } from "./sons";
 
 export function App() {
-  const [melange, setMelange] = useState<Melange>(() => chargerMelange(localStorage));
+  const [melange, setMelange] = useState<Melange>(() => {
+    const stockage = stockageLocal();
+    return stockage ? chargerMelange(stockage) : MELANGE_VIDE;
+  });
+  const [erreur, setErreur] = useState("");
   const moteur = useRef<ReturnType<typeof creerMoteur> | null>(null);
 
   useEffect(() => {
@@ -16,8 +20,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    void moteur.current?.appliquer(melange);
-    enregistrerMelange(localStorage, melange);
+    const stockage = stockageLocal();
+    if (stockage) enregistrerMelange(stockage, melange);
+    moteur.current?.appliquer(melange).then(
+      () => setErreur(""),
+      () => setErreur("Un son n'a pas pu être chargé. Vérifiez la connexion, puis réessayez."),
+    );
   }, [melange]);
 
   useEffect(
@@ -35,6 +43,7 @@ export function App() {
     <main>
       <h1>QuietWave</h1>
       <Lecteur sons={SONS} melange={melange} onChange={setMelange} />
+      {erreur && <p role="alert">{erreur}</p>}
     </main>
   );
 }

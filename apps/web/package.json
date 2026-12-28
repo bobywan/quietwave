@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "pnpm --filter lecteur build && vite",
+    "build": "pnpm --filter lecteur build && tsc && vite build",
     "test": "vitest run"
   },
   "dependencies": {

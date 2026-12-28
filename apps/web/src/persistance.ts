@@ -3,6 +3,15 @@ import { SONS } from "./sons";
 
 const CLE = "quietwave:melange";
 
+// Lire localStorage peut lever une SecurityError (cookies refusés) : on renvoie null.
+export function stockageLocal(): Storage | null {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
 // Donnée lue du stockage : on la valide ici, champ par champ, sans jamais lever d'exception.
 export function chargerMelange(stockage: Storage): Melange {
   let brut: unknown;
