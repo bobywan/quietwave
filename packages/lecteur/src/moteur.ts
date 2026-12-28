@@ -3,12 +3,13 @@ import type { Melange, Son } from "./melange";
 // Constante de temps (s) des rampes de volume, pour éviter les clics.
 const LISSAGE = 0.05;
 
-export function creerMoteur(sons: Son[], ctx: AudioContext = new AudioContext()) {
+// `sortie` : où va le son. Par défaut, les haut-parleurs ; l'app peut le router vers un élément audio.
+export function creerMoteur(sons: Son[], ctx: AudioContext = new AudioContext(), sortie: AudioNode = ctx.destination) {
   const parId = new Map(sons.map((son) => [son.id, son]));
   const buffers = new Map<string, Promise<AudioBuffer>>();
   const actifs = new Map<string, { source: AudioBufferSourceNode; gain: GainNode }>();
   const general = ctx.createGain();
-  general.connect(ctx.destination);
+  general.connect(sortie);
   let voulu: Melange["sons"] = {};
   let ferme = false;
 
