@@ -8,6 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
     "lecteur": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -5,6 +5,7 @@ import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
 import { SONS } from "./sons";
 import { creerSortieMedia } from "./sortieMedia";
+import { ecouterBasculer } from "./tauri";
 
 export function App() {
   const [melange, setMelange] = useState<Melange>(() => {
@@ -51,6 +52,11 @@ export function App() {
         lire: () => setMelange((m) => (m.enLecture ? m : basculerLecture(m))),
         pause: () => setMelange((m) => (m.enLecture ? basculerLecture(m) : m)),
       }),
+    [],
+  );
+
+  useEffect(
+    () => ecouterBasculer(() => setMelange((m) => basculerLecture(m))),
     [],
   );
 
