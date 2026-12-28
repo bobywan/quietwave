@@ -4,6 +4,12 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "pnpm --filter web dev",
-    "build": "pnpm --filter web build"
-  }
+    "build": "pnpm --filter web build",
+    "release:plan": "node scripts/release.js",
+    "test:release": "vitest run test/"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
 }
