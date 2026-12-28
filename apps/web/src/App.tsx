@@ -4,6 +4,7 @@ import "lecteur/lecteur.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
 import { SONS } from "./sons";
+import { creerSortieMedia } from "./sortieMedia";
 
 export function App() {
   const [melange, setMelange] = useState<Melange>(() => {
@@ -12,11 +13,19 @@ export function App() {
   });
   const [erreur, setErreur] = useState("");
   const moteur = useRef<ReturnType<typeof creerMoteur> | null>(null);
+  const element = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const nouveau = creerMoteur(SONS);
+    const sortie = creerSortieMedia();
+    const nouveau = creerMoteur(SONS, sortie.ctx, sortie.sortie);
     moteur.current = nouveau;
-    return () => nouveau.fermer();
+    element.current = sortie.element;
+    return () => {
+      nouveau.fermer();
+      sortie.element.pause();
+      sortie.element.srcObject = null;
+      element.current = null;
+    };
   }, []);
 
   useEffect(() => {
@@ -26,6 +35,14 @@ export function App() {
       () => setErreur(""),
       () => setErreur("Un son n'a pas pu être chargé. Vérifiez la connexion, puis réessayez."),
     );
+    const media = element.current;
+    if (media) {
+      if (melange.enLecture) {
+        media.play().catch(() => setErreur("La lecture n'a pas pu démarrer. Cliquez sur Lecture."));
+      } else {
+        media.pause();
+      }
+    }
   }, [melange]);
 
   useEffect(
