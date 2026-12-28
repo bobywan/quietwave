@@ -1,0 +1,86 @@
+name: Release
+
+# Après chaque merge sur main : tests, tags de version, notes de release,
+# puis installeurs (.dmg Mac, .exe Windows) joints à la release créée.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.tags.outputs.nouveau }}
+    steps:
+      # Pointe de main, pas le commit du push : deux merges rapprochés lancent deux runs
+      # sérialisés, et le second doit voir les tags que le premier vient de poser.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Poser les tags et publier les releases
+        id: tags
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          avant=$(git tag -l 'v*' | sort)
+          node scripts/release.js --tag --push
+          git fetch -q --tags
+          apres=$(git tag -l 'v*' | sort)
+          nouveau=$(comm -13 <(echo "$avant") <(echo "$apres") | tail -1)
+          echo "nouveau=$nouveau" >> "$GITHUB_OUTPUT"
+          for tag in $(git tag -l 'v*' --sort=v:refname); do
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "$(node scripts/release.js --notes "$tag")"
+          done
+
+  installeurs:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: tauri-apps/tauri-action@action-v1.0.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tagName: ${{ needs.release.outputs.tag }}
+          releaseName: QuietWave ${{ needs.release.outputs.tag }}
+          releaseDraft: false
+          prerelease: false
