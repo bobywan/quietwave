@@ -11,7 +11,7 @@
   },
   "app": {
     "windows": [{ "label": "main", "title": "QuietWave", "width": 800, "height": 600 }],
-    "security": { "csp": "default-src 'self'" }
+    "security": { "csp": "default-src 'self'; img-src 'self' data:" }
   },
   "bundle": {
     "active": true,
