@@ -2,5 +2,7 @@
 .worktrees
 **/node_modules
 **/target
+**/dist
+**/.env*
 Dockerfile
 docker-compose.yml

@@ -1,8 +1,9 @@
 # Build de la PWA (apps/web) puis service statique par nginx. Ni le bureau Tauri ni les tests n'entrent dans l'image.
 FROM node:lts-alpine AS build
 WORKDIR /app
-RUN corepack enable
 COPY . .
+# Node 26 n'embarque plus corepack : pnpm est installé à la version fixée par package.json.
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
