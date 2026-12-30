@@ -1,4 +1,6 @@
-export type Son = { id: string; nom: string; url: string; icone: string };
+import type { ReactNode } from "react";
+
+export type Son = { id: string; nom: string; url: string; icone: ReactNode };
 // `sons` : volume (0..1) des seuls sons actifs.
 export type Melange = { enLecture: boolean; volumeGeneral: number; sons: Record<string, number> };
 

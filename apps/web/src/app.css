@@ -1,0 +1,60 @@
+/* Mise en page de la page : nom, date et heure en haut, lecteur dessous. */
+body {
+  margin: 0;
+  background: #9c4a26;
+}
+
+.qw-page {
+  min-height: 100dvh;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width: 72rem;
+  margin-inline: auto;
+  background: linear-gradient(180deg, #b4602f, #9c4a26);
+}
+
+/* Le lecteur reprend le fond de la page : pas de second dégradé. */
+.qw-page .qw {
+  min-height: 0;
+  padding: 0 1.25rem 1.25rem;
+  background: none;
+}
+
+.qw-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.25rem 0;
+  color: #fff6ec;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+
+.qw-nom {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qw-horloge {
+  text-align: right;
+}
+
+.qw-date {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  text-transform: capitalize;
+  opacity: 0.85;
+}
+
+.qw-heure {
+  display: block;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-weight: 200;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
