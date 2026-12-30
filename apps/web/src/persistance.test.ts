@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
-import { MELANGE_VIDE, type Melange } from "lecteur";
+import { MELANGE_VIDE, type Melange } from "./lecteur";
 import { chargerMelange, enregistrerMelange } from "./persistance";
 import { SONS } from "./sons";
 

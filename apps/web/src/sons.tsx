@@ -1,4 +1,4 @@
-import type { Son } from "lecteur";
+import type { Son } from "./lecteur";
 
 // Boucles CC0 du dossier public/sons (voir CREDITS.md). Le format .m4a est lu partout.
 const url = (fichier: string) => `${import.meta.env.BASE_URL}sons/${fichier}.m4a`;
