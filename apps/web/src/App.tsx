@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { basculerLecture, creerMoteur, Lecteur, MELANGE_VIDE, type Melange } from "lecteur";
 import "lecteur/lecteur.css";
+import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
 import { SONS } from "./sons";
@@ -63,10 +64,32 @@ export function App() {
   useEffect(() => signalerLecture(melange.enLecture), [melange.enLecture]);
 
   return (
-    <main>
-      <h1>QuietWave</h1>
+    <main className="qw-page">
+      <header className="qw-entete">
+        <h1 className="qw-nom">QuietWave</h1>
+        <Horloge />
+      </header>
       <Lecteur sons={SONS} melange={melange} onChange={setMelange} />
       {erreur && <p role="alert">{erreur}</p>}
     </main>
+  );
+}
+
+// Date et heure du jour, mises à jour chaque minute.
+function Horloge() {
+  const [maintenant, setMaintenant] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setMaintenant(new Date()), 15_000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="qw-horloge">
+      <p className="qw-date">
+        {maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+      </p>
+      <time className="qw-heure" dateTime={maintenant.toISOString()}>
+        {maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
+      </time>
+    </div>
   );
 }
