@@ -1,0 +1,7 @@
+services:
+  quietwave:
+    build: .
+    image: quietwave:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
