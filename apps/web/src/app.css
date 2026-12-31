@@ -1,7 +1,8 @@
 /* Mise en page de la page : nom, date et heure en haut, lecteur dessous. */
 body {
   margin: 0;
-  background: #9c4a26;
+  padding: 0;
+  background: linear-gradient(180deg, #b4602f, #9c4a26);
 }
 
 .qw-page {
@@ -10,7 +11,6 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   max-width: 72rem;
   margin-inline: auto;
-  background: linear-gradient(180deg, #b4602f, #9c4a26);
 }
 
 /* Le lecteur reprend le fond de la page : pas de second dégradé. */
@@ -23,12 +23,13 @@ body {
 .qw-entete {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 1rem 1.25rem 0;
   color: #fff6ec;
   font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  flex-direction: column;
 }
 
 .qw-nom {

@@ -90,7 +90,7 @@
 
 .qw-sons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(2, minmax(8.5rem, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -104,9 +104,6 @@
   flex-direction: column;
   min-height: 10rem;
   padding: 0.5rem;
-  border: 1px solid var(--qw-trait);
-  border-radius: 1.25rem;
-  background: rgba(255, 246, 236, 0.06);
   overflow: hidden;
 }
 
