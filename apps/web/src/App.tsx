@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { basculerLecture, creerMoteur, Lecteur, MELANGE_VIDE, type Melange } from "lecteur";
-import "lecteur/lecteur.css";
+import { basculerLecture, creerMoteur, Lecteur, MELANGE_VIDE, type Melange } from "./lecteur";
+import "./lecteur/lecteur.css";
 import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";

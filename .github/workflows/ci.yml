@@ -23,7 +23,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Le lecteur doit être construit avant les tests et le build de web.
       - run: pnpm build
 
       - run: pnpm -r test

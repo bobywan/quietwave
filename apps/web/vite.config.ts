@@ -40,4 +40,6 @@ export default defineConfig({
   ],
   // Tauri attend le serveur sur ce port précis (devUrl).
   server: { port: 5173, strictPort: true },
+  // Les tests du lecteur rendent des composants React : il leur faut un DOM.
+  test: { environment: "jsdom" },
 });

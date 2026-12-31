@@ -1,4 +1,4 @@
-import { basculerSon, MELANGE_VIDE, reglerVolumeGeneral, type Melange } from "lecteur";
+import { basculerSon, MELANGE_VIDE, reglerVolumeGeneral, type Melange } from "./lecteur";
 import { SONS } from "./sons";
 
 const CLE = "quietwave:melange";
