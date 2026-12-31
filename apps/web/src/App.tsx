@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { basculerLecture, creerMoteur, Lecteur, MELANGE_VIDE, type Melange } from "./lecteur";
-import "./lecteur/lecteur.css";
+import { basculerLecture, creerMoteur, MELANGE_VIDE, type Melange } from "./lecteur";
 import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
@@ -69,7 +68,6 @@ export function App() {
         <h1 className="qw-nom">QuietWave</h1>
         <Horloge />
       </header>
-      <Lecteur sons={SONS} melange={melange} onChange={setMelange} />
       {erreur && <p role="alert">{erreur}</p>}
     </main>
   );
