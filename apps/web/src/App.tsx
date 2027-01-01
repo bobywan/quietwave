@@ -70,24 +70,28 @@ export function App() {
 
   return (
     <main className="qw-page">
-      <header className="qw-entete">
-        <span className="qw-marque" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+      <header className="qw-header">
+        <span className="qw-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
             <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 2.5-4 5-4" />
           </svg>
         </span>
-        <h1 className="qw-nom">QuietWave</h1>
+        <h1 className="qw-name">QuietWave</h1>
       </header>
-      <Horloge />
+
+      <Clock />
+
       {erreur && <p role="alert">{erreur}</p>}
-      <ul className="qw-sons">
+
+      <ul className="qw-sounds">
         {SONS.map((son) => {
           const pourcent = Math.round((melange.sons[son.id] ?? 0) * 100);
           return (
-            <li key={son.id} className="qw-son" data-actif={melange.enLecture && pourcent > 0}>
-              <span className="qw-icone">{son.icone}</span>
+            <li key={son.id} className="qw-sound" data-active={melange.enLecture && pourcent > 0}>
+              <span className="qw-icon">{son.icone}</span>
+
               <input
-                className="qw-curseur"
+                className="qw-slider"
                 type="range"
                 min={0}
                 max={100}
@@ -106,19 +110,19 @@ export function App() {
 }
 
 // Date et heure du jour, mises à jour toutes les 15 secondes.
-function Horloge() {
+function Clock() {
   const [maintenant, setMaintenant] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setMaintenant(new Date()), 15_000);
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="qw-horloge">
+    <div className="qw-clock">
       <div className="qw-date">
-        <span className="qw-jour">{maintenant.toLocaleDateString("fr-FR", { weekday: "short" })}</span>
-        <span className="qw-jour">{maintenant.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
+        <span className="qw-day">{maintenant.toLocaleDateString("fr-FR", { weekday: "short" })}</span>
+        <span className="qw-day">{maintenant.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
       </div>
-      <time className="qw-heure" dateTime={maintenant.toISOString()}>
+      <time className="qw-hour" dateTime={maintenant.toISOString()}>
         {maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
       </time>
     </div>
