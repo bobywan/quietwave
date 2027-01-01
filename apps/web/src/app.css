@@ -247,7 +247,8 @@ body {
 
 .qw-slider {
   display: block;
-  width: 160px;
+  width: 100%;
+  max-width: 160px;
   margin: 0 auto;
   accent-color: #ffffff;
 
