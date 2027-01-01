@@ -16,3 +16,9 @@ Les boucles ont été découpées et fondues en boucle avec `ffmpeg` (fondu de 2
 | `vagues` | Vagues de plage | https://opengameart.org/content/beach-ocean-waves (son Freesound 18363 de jasinski) | jasinski, relayé par qubodup | CC0 |
 | `riviere` | Rivière (extrait « Vistula ») | https://opengameart.org/content/sea-and-river-wave-sounds | RandomMind | CC0 |
 | `feu` | Feu de cheminée | https://opengameart.org/content/fire-crackling | AntumDeluge | CC0 |
+
+## Icônes
+
+Les pictos des sons (pluie, orage, vent, forêt, oiseaux, vagues, rivière, feu) viennent de **Lucide** (https://lucide.dev), licence **ISC** : copyright des parties issues de Feather détenu par Cole Bemis (2013-2022, MIT), et du reste par les contributeurs de Lucide (2022).
+
+Les pictos des boutons (son, lecture, pause) viennent de **Heroicons** (https://heroicons.com), licence **MIT** : copyright Tailwind Labs.

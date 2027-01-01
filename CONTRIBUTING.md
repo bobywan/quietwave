@@ -12,15 +12,15 @@ pnpm install
 
 ## Commandes
 
-| Commande | Ce qu'elle fait |
-|---|---|
-| `pnpm dev` | Serveur de dev de la PWA (http://localhost:5173) |
-| `pnpm build` | Vérifie les types, puis construit la PWA |
-| `pnpm --filter desktop exec tauri dev` | App de bureau en dev (le serveur de la PWA démarre tout seul) |
-| `pnpm --filter desktop exec tauri build` | Installeur de bureau (`.dmg` sur Mac, `.exe` sur Windows) |
-| `pnpm -r test` | Tests de la PWA (lecteur inclus) |
-| `pnpm test:release` | Tests des scripts de version |
-| `pnpm release:plan` | Liste les tags de version à venir, sans rien poser |
+| Commande                                 | Ce qu'elle fait                                               |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| `pnpm dev`                               | Serveur de dev de la PWA (http://localhost:5173)              |
+| `pnpm build`                             | Vérifie les types, puis construit la PWA                      |
+| `pnpm --filter desktop exec tauri dev`   | App de bureau en dev (le serveur de la PWA démarre tout seul) |
+| `pnpm --filter desktop exec tauri build` | Installeur de bureau (`.dmg` sur Mac, `.exe` sur Windows)     |
+| `pnpm -r test`                           | Tests de la PWA (lecteur inclus)                              |
+| `pnpm test:release`                      | Tests des scripts de version                                  |
+| `pnpm release:plan`                      | Liste les tags de version à venir, sans rien poser            |
 
 ## Structure
 

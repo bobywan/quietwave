@@ -49,7 +49,11 @@ const sons: Son[] = [
 
 const melange = (partiel: Partial<Melange>): Melange => ({ ...MELANGE_VIDE, ...partiel });
 
-const repondre = async () => ({ ok: true, status: 200, arrayBuffer: async () => new ArrayBuffer(8) });
+const repondre = async () => ({
+  ok: true,
+  status: 200,
+  arrayBuffer: async () => new ArrayBuffer(8),
+});
 const telecharger = vi.fn(repondre);
 let faux: ReturnType<typeof contexteFactice>;
 
@@ -58,6 +62,7 @@ beforeEach(() => {
   telecharger.mockReset().mockImplementation(repondre);
   vi.stubGlobal("fetch", telecharger);
   // Le factice passe par le constructeur global : l'injection reste typée, sans conversion forcée.
+  // biome-ignore lint/complexity/useArrowFunction: le constructeur est appelé avec new, une fonction fléchée ne le permet pas.
   vi.stubGlobal("AudioContext", function () {
     return faux.ctx;
   });

@@ -10,7 +10,8 @@
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sur-lecran": "github:bobywan/sur-lecran#feat/sans-styles"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

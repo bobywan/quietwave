@@ -2,116 +2,287 @@
 body {
   margin: 0;
   padding: 0;
-  background: #f0bf98;
+  background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
 }
 
 .qw-page {
   min-height: 100dvh;
-  max-width: 40rem;
-  margin-inline: auto;
-  padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
   box-sizing: border-box;
-  background: linear-gradient(170deg, #f8e2c8 0%, #f0bf98 60%, #e6a47a 100%);
-  color: #2b1a14;
+  color: #ffffff;
   font-family: system-ui, sans-serif;
 }
 
-.qw-entete {
+.qw-header {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 8px;
+  margin-top: 24px;
 }
 
-.qw-marque {
+.qw-logo {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
-  background: #2b1a14;
-  color: #f8e2c8;
+  border: 1px solid #ffffff;
+  color: #ffffff;
 }
 
-.qw-nom {
-  margin: 0;
-  font-size: 1.125rem;
+.qw-name {
+  font-size: 18px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.32px;
 }
 
-.qw-horloge {
+.qw-clock {
+  max-width: 1200px;
+  margin-inline: auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.125rem;
-  margin-top: 1.375rem;
-  padding: 1.125rem 0;
-  border-block: 0.5px solid rgb(43 26 20 / 0.3);
+  gap: 16px;
+  margin-top: 24px;
+  padding: 16px 24px;
+  border-block: 1px solid #ffffff;
 }
 
 .qw-date {
   display: grid;
   text-align: right;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #4a2c21;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
 }
 
-.qw-heure {
-  font-size: clamp(2.5rem, 12vw, 3.25rem);
-  font-weight: 300;
+.qw-hour {
+  font-size: 80px;
+  font-weight: bold;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.qw-sons {
+.qw-sounds {
+  max-width: 1200px;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.25rem 1.5rem;
-  margin: 2rem 0 0;
-  padding: 0;
+  gap: 40px 24px;
+  margin: 32px auto 0;
+  padding: 0 24px;
   list-style: none;
 }
 
-.qw-son {
+.qw-downloads {
+  padding: 24px;
+  background: #000000;
+  margin-top: 40px;
+  text-align: center;
+
+  .qw-downloads-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .qw-downloads-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.qw-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 232px;
+  min-height: 56px;
+  padding: 8px 24px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4a00e0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: #f3ecff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+  }
+
+  .qw-download-detail {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4a00e0;
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Bandeau « ajouter à l'écran d'accueil » (sur-lecran, sans styles en ligne). */
+.qw-install {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+
+  .sur-lecran-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sur-lecran-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #4a00e0;
+  }
+
+  .sur-lecran-close {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #4a00e0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #4a00e0;
+      outline-offset: 2px;
+    }
+  }
+
+  .sur-lecran-intro {
+    margin: 8px 0 0;
+  }
+
+  .sur-lecran-steps {
+    margin: 16px 0 0;
+    padding-left: 24px;
+    list-style: decimal;
+  }
+}
+
+.qw-footer {
+  background: #000000;
+  padding: 24px;
+  font-size: 16px;
+  text-align: center;
+
+  p {
+    margin: 8px 0;
+  }
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+}
+
+.qw-icon {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 88px;
+    height: 88px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.qw-sound {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.875rem;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+
+  &[data-active="true"] .qw-icon {
+    opacity: 1;
+  }
 }
 
-.qw-icone {
+.qw-slider {
   display: block;
-  color: #2b1a14;
-  opacity: 0.4;
-  transition: opacity 0.2s ease;
-}
-
-.qw-icone svg {
-  display: block;
-  width: 88px;
-  height: 88px;
-}
-
-.qw-son[data-actif="true"] .qw-icone {
-  opacity: 1;
-}
-
-.qw-curseur {
-  display: block;
-  width: 80%;
+  width: 160px;
   margin: 0 auto;
-  accent-color: #6b3a28;
+  accent-color: #ffffff;
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 8px;
+    border-radius: 4px;
+  }
 }
 
-.qw-curseur:focus-visible {
-  outline: 2px solid #6b3a28;
-  outline-offset: 4px;
-  border-radius: 4px;
+/* Télécommande : les deux boutons généraux restent visibles au défilement. */
+.qw-controls {
+  position: fixed;
+  top: calc(24px + env(safe-area-inset-top));
+  right: 24px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .qw-icone {
-    transition: none;
+.qw-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 8px;
   }
 }
