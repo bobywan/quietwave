@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { basculerLecture, basculerSon, basculerSourdine, creerMoteur, estActif, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
+import "./reset.css";
 import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { Icone, SONS } from "./sons";
