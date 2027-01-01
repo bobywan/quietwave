@@ -10,7 +10,8 @@ const SECTIONS = [
 
 const MINOR_TYPES = new Set(["feat"]);
 const PATCH_TYPES = new Set(["fix", "perf", "refactor", "revert"]);
-const SUBJECT = /^([a-z]+)(?:\(([^)]+)\))?(!)?:\s*(.+)$/;
+// Une espace avant les deux-points est tolérée (typographie française : « fix(desktop) : … »).
+const SUBJECT = /^([a-z]+)(?:\(([^)]+)\))?(!)? ?:\s*(.+)$/;
 
 export function parseSubject(subject, body = "") {
 	const match = SUBJECT.exec(subject.trim());
