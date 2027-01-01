@@ -4,7 +4,11 @@ import type { Melange, Son } from "./melange";
 const LISSAGE = 0.05;
 
 // `sortie` : où va le son. Par défaut, les haut-parleurs ; l'app peut le router vers un élément audio.
-export function creerMoteur(sons: Son[], ctx: AudioContext = new AudioContext(), sortie: AudioNode = ctx.destination) {
+export function creerMoteur(
+  sons: Son[],
+  ctx: AudioContext = new AudioContext(),
+  sortie: AudioNode = ctx.destination,
+) {
   const parId = new Map(sons.map((son) => [son.id, son]));
   const buffers = new Map<string, Promise<AudioBuffer>>();
   const actifs = new Map<string, { source: AudioBufferSourceNode; gain: GainNode }>();

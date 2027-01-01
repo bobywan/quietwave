@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MELANGE_VIDE, basculerLecture, basculerMuet, basculerSon, reglerSon } from "./melange";
+import { basculerLecture, basculerMuet, basculerSon, MELANGE_VIDE, reglerSon } from "./melange";
 
 const pluie = basculerSon(MELANGE_VIDE, "pluie");
 

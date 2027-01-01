@@ -1,19 +1,20 @@
 /* Accueil : logo, date et heure, puis une grille de deux colonnes, une carte par son. */
 body {
-  background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
 }
 
 .qw-page {
   min-height: 100dvh;
-  max-width: 1200px;
   margin-inline: auto;
-  padding: calc(24px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
   box-sizing: border-box;
   color: #ffffff;
   font-family: system-ui, sans-serif;
 }
 
 .qw-header {
+  max-width: 1200px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -36,6 +37,7 @@ body {
 }
 
 .qw-clock {
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,6 +63,7 @@ body {
 }
 
 .qw-sounds {
+  max-width: 1200px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px 24px;
@@ -70,24 +73,26 @@ body {
 }
 
 .qw-downloads {
+  padding: 24px;
+  background: #000000;
   margin-top: 40px;
   text-align: center;
-}
 
-.qw-downloads-title {
-  margin: 0 0 16px;
-  font-size: 18px;
-  font-weight: 500;
-}
+  &-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+  }
 
-.qw-downloads-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  &-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 }
 
 .qw-download {
@@ -99,7 +104,7 @@ body {
   padding: 8px 24px;
   border-radius: 8px;
   background: #ffffff;
-  color: #4A00E0;
+  color: #4a00e0;
   font-size: 16px;
   font-weight: 600;
   text-align: left;
@@ -119,7 +124,7 @@ body {
     display: block;
     font-size: 14px;
     font-weight: 400;
-    color: #4A00E0;
+    color: #4a00e0;
     opacity: 0.8;
   }
 
@@ -152,7 +157,7 @@ body {
     margin: 0;
     font-size: 18px;
     font-weight: 600;
-    color: #4A00E0;
+    color: #4a00e0;
   }
 
   .sur-lecran-close {
@@ -161,13 +166,13 @@ body {
     border: 0;
     border-radius: 8px;
     background: none;
-    color: #4A00E0;
+    color: #4a00e0;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid #4A00E0;
+      outline: 2px solid #4a00e0;
       outline-offset: 2px;
     }
   }
@@ -184,9 +189,8 @@ body {
 }
 
 .qw-footer {
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid #ffffff;
+  background: #000000;
+  padding: 24px;
   font-size: 16px;
   text-align: center;
 
@@ -201,25 +205,12 @@ body {
   }
 }
 
-.qw-sound {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  cursor: pointer;
-
-  &[data-active="true"] .qw-icon {
-    opacity: 1;
-  }
-}
-
 .qw-icon {
   display: block;
   padding: 0;
   border: 0;
   background: none;
-  color: #FFFFFF;
+  color: #ffffff;
   opacity: 0.6;
   transition: opacity 0.2s ease;
   cursor: pointer;
@@ -232,6 +223,19 @@ body {
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+.qw-sound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+
+  &[data-active="true"] .qw-icon {
+    opacity: 1;
   }
 }
 
