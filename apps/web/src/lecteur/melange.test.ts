@@ -3,6 +3,7 @@ import {
   MELANGE_VIDE,
   basculerLecture,
   basculerSon,
+  reglerSon,
   reglerVolume,
   reglerVolumeGeneral,
 } from "./melange";
@@ -52,6 +53,23 @@ describe("volumes", () => {
     const muet = reglerVolumeGeneral(pluie, 0);
     expect(muet.volumeGeneral).toBe(0);
     expect(muet.enLecture).toBe(pluie.enLecture);
+  });
+});
+
+describe("reglerSon", () => {
+  it("lance la lecture quand un son passe au-dessus de zéro", () => {
+    const m = reglerSon(MELANGE_VIDE, "pluie", 0.4);
+    expect(m.sons).toEqual({ pluie: 0.4 });
+    expect(m.enLecture).toBe(true);
+  });
+
+  it("coupe la lecture quand plus aucun son n'est audible", () => {
+    expect(reglerSon(pluie, "pluie", 0).enLecture).toBe(false);
+  });
+
+  it("garde la lecture tant qu'un autre son est audible", () => {
+    const deux = reglerSon(pluie, "vent", 0.3);
+    expect(reglerSon(deux, "pluie", 0).enLecture).toBe(true);
   });
 });
 
