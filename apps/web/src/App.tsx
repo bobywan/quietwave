@@ -72,7 +72,9 @@ export function App() {
     <main className="qw-page">
       <header className="qw-header">
         <span className="qw-logo" aria-hidden="true">
-          <img src="/icones/logo.svg" alt="" width={24} height={24} />
+          <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+            <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 2.5-4 5-4" />
+          </svg>
         </span>
         <h1 className="qw-name">QuietWave</h1>
       </header>
