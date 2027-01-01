@@ -7,6 +7,7 @@ body {
 
 .qw-page {
   min-height: 100dvh;
+  max-width: 1200px;
   margin-inline: auto;
   box-sizing: border-box;
   color: #ffffff;
@@ -78,13 +79,13 @@ body {
   margin-top: 40px;
   text-align: center;
 
-  &-title {
+  .qw-downloads-title {
     margin: 0 0 16px;
     font-size: 18px;
     font-weight: 500;
   }
 
-  &-list {
+  .qw-downloads-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
