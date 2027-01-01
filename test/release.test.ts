@@ -22,6 +22,14 @@ describe("parseSubject", () => {
     expect(parseSubject("fix: x", "BREAKING CHANGE: oui").breaking).toBe(true);
   });
 
+  it("accepte une espace avant les deux-points", () => {
+    expect(parseSubject("fix(desktop) : version du dmg")).toMatchObject({
+      type: "fix",
+      scope: "desktop",
+      description: "version du dmg",
+    });
+  });
+
   it("laisse le type vide pour un message libre", () => {
     expect(parseSubject("Update agent").type).toBeNull();
   });
