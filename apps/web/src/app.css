@@ -69,6 +69,13 @@ body {
   list-style: none;
 }
 
+.qw-footer {
+  margin-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.8;
+}
+
 .qw-sound {
   display: flex;
   flex-direction: column;

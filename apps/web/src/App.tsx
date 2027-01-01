@@ -135,6 +135,10 @@ export function App() {
           );
         })}
       </ul>
+
+      <footer className="qw-footer">
+        <p>© 2027 QuietWave</p>
+      </footer>
     </main>
   );
 }
