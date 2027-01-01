@@ -43,7 +43,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "CLE_PUBLIQUE_A_REMPLACER",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEzMzMwRTAyNzEwNTBFMjgKUldRb0RnVnhBZzR6RXpMdndTdGJaQmgya3RSMWRvZkhJMUF3aEtaU2JyeG1Kc3hybHdZZitoL0MK",
       "endpoints": [
         "https://github.com/bobywan/quietwave/releases/latest/download/latest.json"
       ]
