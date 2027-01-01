@@ -17,10 +17,6 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-
-  .qw-controls {
-    margin-left: auto;
-  }
 }
 
 .qw-logo {
@@ -135,9 +131,17 @@ body {
   }
 }
 
+/* Télécommande : les deux boutons généraux restent visibles au défilement. */
 .qw-controls {
+  position: fixed;
+  top: calc(24px + env(safe-area-inset-top));
+  right: 24px;
+  z-index: 1;
   display: flex;
   gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #4A00E0;
 }
 
 .qw-button {
