@@ -1,61 +1,117 @@
-/* Mise en page de la page : nom, date et heure en haut, lecteur dessous. */
+/* Accueil : logo, date et heure, puis une grille de deux colonnes, une carte par son. */
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, #b4602f, #9c4a26);
+  background: #f0bf98;
 }
 
 .qw-page {
   min-height: 100dvh;
-  margin: 0;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  max-width: 72rem;
+  max-width: 40rem;
   margin-inline: auto;
-}
-
-/* Le lecteur reprend le fond de la page : pas de second dégradé. */
-.qw-page .qw {
-  min-height: 0;
-  padding: 0 1.25rem 1.25rem;
-  background: none;
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: linear-gradient(170deg, #f8e2c8 0%, #f0bf98 60%, #e6a47a 100%);
+  color: #2b1a14;
+  font-family: system-ui, sans-serif;
 }
 
 .qw-entete {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 1rem 1.25rem 0;
-  color: #fff6ec;
-  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.qw-marque {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #2b1a14;
+  color: #f8e2c8;
 }
 
 .qw-nom {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .qw-horloge {
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.125rem;
+  margin-top: 1.375rem;
+  padding: 1.125rem 0;
+  border-block: 0.5px solid rgb(43 26 20 / 0.3);
 }
 
 .qw-date {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 300;
-  text-transform: capitalize;
-  opacity: 0.85;
+  display: grid;
+  text-align: right;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #4a2c21;
 }
 
 .qw-heure {
-  display: block;
-  font-size: clamp(2.5rem, 9vw, 4rem);
-  font-weight: 200;
+  font-size: clamp(2.5rem, 12vw, 3.25rem);
+  font-weight: 300;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.qw-sons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qw-son {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.qw-icone {
+  display: block;
+  color: #2b1a14;
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+
+.qw-icone svg {
+  display: block;
+  width: 88px;
+  height: 88px;
+}
+
+.qw-son[data-actif="true"] .qw-icone {
+  opacity: 1;
+}
+
+.qw-curseur {
+  display: block;
+  width: 80%;
+  margin: 0 auto;
+  accent-color: #6b3a28;
+}
+
+.qw-curseur:focus-visible {
+  outline: 2px solid #6b3a28;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qw-icone {
+    transition: none;
+  }
 }

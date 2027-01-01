@@ -22,6 +22,12 @@ export function reglerVolume(m: Melange, id: string, volume: number): Melange {
   return { ...m, sons: { ...m.sons, [id]: borner(volume) } };
 }
 
+// Régler un volume lance la lecture s'il reste un son audible, et la coupe sinon.
+export function reglerSon(m: Melange, id: string, volume: number): Melange {
+  const suivant = reglerVolume(m, id, volume);
+  return { ...suivant, enLecture: Object.values(suivant.sons).some((v) => v > 0) };
+}
+
 export function reglerVolumeGeneral(m: Melange, volume: number): Melange {
   return { ...m, volumeGeneral: borner(volume) };
 }
