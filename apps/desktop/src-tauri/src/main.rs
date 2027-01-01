@@ -8,6 +8,7 @@ use tauri::{
 };
 use tauri_plugin_autostart::{ManagerExt, MacosLauncher};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut, ShortcutState};
+use tauri_plugin_updater::UpdaterExt;
 
 // La fenêtre écoute cet événement et bascule le lecteur (voir apps/web/src/tauri.ts).
 const BASCULER: &str = "basculer-lecture";
@@ -24,8 +25,26 @@ fn montrer(app: &AppHandle) {
     }
 }
 
+// Cherche une mise à jour, la installe puis relance l'app. Sans mise à jour, rien ne change.
+fn verifier_mise_a_jour(app: AppHandle) {
+    tauri::async_runtime::spawn(async move {
+        let resultat = async {
+            if let Some(mise_a_jour) = app.updater()?.check().await? {
+                mise_a_jour.download_and_install(|_, _| {}, || {}).await?;
+                app.restart();
+            }
+            Ok::<(), tauri_plugin_updater::Error>(())
+        }
+        .await;
+        if let Err(erreur) = resultat {
+            eprintln!("mise à jour : {erreur}");
+        }
+    });
+}
+
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, None))
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
@@ -58,8 +77,15 @@ fn main() {
                 demarrage_actif,
                 None::<&str>,
             )?;
+            let mise_a_jour = MenuItem::with_id(
+                app,
+                "mise-a-jour",
+                "Rechercher les mises à jour",
+                true,
+                None::<&str>,
+            )?;
             let quitter = MenuItem::with_id(app, "quitter", "Quitter", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&ouvrir, &demarrage, &quitter])?;
+            let menu = Menu::with_items(app, &[&ouvrir, &demarrage, &mise_a_jour, &quitter])?;
 
             let demarrage_menu = demarrage.clone();
             let mut barre = TrayIconBuilder::new()
@@ -90,6 +116,7 @@ fn main() {
                             Err(erreur) => eprintln!("démarrage automatique : {erreur}"),
                         }
                     }
+                    "mise-a-jour" => verifier_mise_a_jour(app.clone()),
                     "quitter" => app.exit(0),
                     _ => {}
                 });
