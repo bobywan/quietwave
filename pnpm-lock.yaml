@@ -206,6 +206,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      sur-lecran:
+        specifier: github:bobywan/sur-lecran#feat/sans-styles
+        version: https://codeload.github.com/bobywan/sur-lecran/tar.gz/d6465152d08df9ade7aecad17f27e3176d4dcf4d(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@testing-library/dom':
         specifier: ^10.4.2
@@ -2300,6 +2303,13 @@ packages:
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
+
+  sur-lecran@https://codeload.github.com/bobywan/sur-lecran/tar.gz/d6465152d08df9ade7aecad17f27e3176d4dcf4d:
+    resolution: {gitHosted: true, integrity: sha512-uwzdNsEEur6ZmCSSX/rWNaJO8hWI9YUzoMcE7h6MjDc78qLWUio9yINrRSDXYkhFFLIs7CzQz9oQ4v7i+S1hOw==, tarball: https://codeload.github.com/bobywan/sur-lecran/tar.gz/d6465152d08df9ade7aecad17f27e3176d4dcf4d}
+    version: 0.1.0
+    peerDependencies:
+      react: '>=19'
+      react-dom: '>=19'
 
   temp-dir@2.0.0:
     resolution: {integrity: sha512-aoBAniQmmwtcKp/7BzsH8Cxzv8OL736p7v1ihGb5e9DJ9kTwGWHrQrVB5+lfVDzfGrdRzXch+ig7LHaY1JTOrg==}
@@ -4710,6 +4720,11 @@ snapshots:
   strip-comments@2.0.1: {}
 
   supports-preserve-symlinks-flag@1.0.0: {}
+
+  sur-lecran@https://codeload.github.com/bobywan/sur-lecran/tar.gz/d6465152d08df9ade7aecad17f27e3176d4dcf4d(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   temp-dir@2.0.0: {}
 

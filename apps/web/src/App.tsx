@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { HomeScreenBanner } from "sur-lecran";
 import { basculerLecture, basculerMuet, basculerSon, creerMoteur, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
 import "./reset.css";
 import "./app.css";
@@ -165,6 +166,8 @@ export function App() {
           <a href="https://github.com/bobywan">github.com/bobywan</a>
         </p>
       </footer>
+
+      <HomeScreenBanner appName="QuietWave" unstyled className="qw-install" />
     </main>
   );
 }

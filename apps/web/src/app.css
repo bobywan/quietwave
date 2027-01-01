@@ -128,6 +128,61 @@ body {
   }
 }
 
+/* Bandeau « ajouter à l'écran d'accueil » (sur-lecran, sans styles en ligne). */
+.qw-install {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+
+  .sur-lecran-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sur-lecran-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #4A00E0;
+  }
+
+  .sur-lecran-close {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #4A00E0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #4A00E0;
+      outline-offset: 2px;
+    }
+  }
+
+  .sur-lecran-intro {
+    margin: 8px 0 0;
+  }
+
+  .sur-lecran-steps {
+    margin: 16px 0 0;
+    padding-left: 24px;
+    list-style: decimal;
+  }
+}
+
 .qw-footer {
   margin-top: 40px;
   font-size: 14px;
