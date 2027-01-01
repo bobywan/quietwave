@@ -1,2 +1,5 @@
 packages:
   - apps/*
+allowBuilds:
+  # sur-lecran (dépôt de l'auteur) prépare son dist à l'installation ; commit épinglé.
+  sur-lecran@https://codeload.github.com/bobywan/sur-lecran/tar.gz/d6465152d08df9ade7aecad17f27e3176d4dcf4d: true
