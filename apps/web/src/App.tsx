@@ -137,7 +137,10 @@ export function App() {
       </ul>
 
       <footer className="qw-footer">
-        <p>© 2027 QuietWave</p>
+        <p>
+          © 2027 QuietWave ·{" "}
+          <a href="https://github.com/bobywan">github.com/bobywan</a>
+        </p>
       </footer>
     </main>
   );
