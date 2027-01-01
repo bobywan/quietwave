@@ -7,8 +7,6 @@ body {
 
 .qw-page {
   min-height: 100dvh;
-  max-width: 1200px;
-  margin-inline: auto;
   box-sizing: border-box;
   color: #ffffff;
   font-family: system-ui, sans-serif;
@@ -16,6 +14,9 @@ body {
 
 .qw-header {
   max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -39,12 +40,14 @@ body {
 
 .qw-clock {
   max-width: 1200px;
+  margin-inline: auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
   margin-top: 24px;
-  padding: 16px 0;
+  padding: 16px 24px;
   border-block: 1px solid #ffffff;
 }
 
@@ -65,11 +68,12 @@ body {
 
 .qw-sounds {
   max-width: 1200px;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px 24px;
-  margin: 32px 0 0;
-  padding: 0;
+  margin: 32px auto 0;
+  padding: 0 24px;
   list-style: none;
 }
 
