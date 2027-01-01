@@ -84,7 +84,7 @@ export function App() {
         {SONS.map((son) => {
           const pourcent = Math.round((melange.sons[son.id] ?? 0) * 100);
           return (
-            <li key={son.id} className="qw-son" data-actif={pourcent > 0}>
+            <li key={son.id} className="qw-son" data-actif={melange.enLecture && pourcent > 0}>
               <span className="qw-icone">{son.icone}</span>
               <input
                 className="qw-curseur"
