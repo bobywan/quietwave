@@ -81,6 +81,12 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Le nom du dmg et de l'exe vient de la version de la config Tauri : on la cale sur le tag.
+      - name: Version de l'app d'après le tag
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+        run: node scripts/lib/version-tauri.js "$TAG" apps/desktop/src-tauri/tauri.conf.json
+
       - uses: tauri-apps/tauri-action@action-v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
