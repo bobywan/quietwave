@@ -25,7 +25,11 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["dmg", "nsis"],
+    "targets": [
+      "dmg",
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -35,6 +39,14 @@
     ],
     "macOS": {
       "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "CLE_PUBLIQUE_A_REMPLACER",
+      "endpoints": [
+        "https://github.com/bobywan/quietwave/releases/latest/download/latest.json"
+      ]
     }
   }
 }
