@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { basculerLecture, basculerSon, basculerSourdine, creerMoteur, estActif, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
+import { basculerLecture, basculerMuet, basculerSon, creerMoteur, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
 import "./reset.css";
 import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
@@ -76,6 +76,25 @@ export function App() {
           </svg>
         </span>
         <h1 className="qw-name">QuietWave</h1>
+        <div className="qw-controls">
+          <button
+            type="button"
+            className="qw-button"
+            aria-label={melange.volumeGeneral > 0 ? "Couper le son" : "Réactiver le son"}
+            onClick={() => setMelange((m) => basculerMuet(m))}
+          >
+            <Icone traces={melange.volumeGeneral > 0 ? PICTO_SON : PICTO_SON_COUPE} />
+          </button>
+          <button
+            type="button"
+            className="qw-button"
+            aria-label={melange.enLecture ? "Mettre en pause" : "Reprendre la lecture"}
+            disabled={Object.keys(melange.sons).length === 0}
+            onClick={() => setMelange((m) => basculerLecture(m))}
+          >
+            <Icone traces={melange.enLecture ? PICTO_PAUSE : PICTO_LECTURE} />
+          </button>
+        </div>
       </header>
 
       <Clock />
@@ -84,11 +103,10 @@ export function App() {
 
       <ul className="qw-sounds">
         {SONS.map((son) => {
-          const actif = estActif(melange, son.id);
-          const coupe = son.id in melange.sourdines;
-          const pourcent = Math.round((melange.sons[son.id] ?? melange.sourdines[son.id] ?? 0) * 100);
+          const actif = son.id in melange.sons;
+          const pourcent = Math.round((melange.sons[son.id] ?? 0) * 100);
           return (
-            <li key={son.id} className="qw-sound" data-active={melange.enLecture && actif && !coupe}>
+            <li key={son.id} className="qw-sound" data-active={melange.enLecture && actif && melange.volumeGeneral > 0}>
               <button
                 type="button"
                 className="qw-icon"
@@ -111,26 +129,6 @@ export function App() {
                 onChange={(e) => regler(son.id, Number(e.target.value))}
               />
 
-              {actif && (
-                <div className="qw-controls">
-                  <button
-                    type="button"
-                    className="qw-button"
-                    aria-label={coupe ? `Réactiver ${son.nom}` : `Couper ${son.nom}`}
-                    onClick={() => setMelange((m) => basculerSourdine(m, son.id))}
-                  >
-                    <Icone traces={coupe ? PICTO_SON_COUPE : PICTO_SON} />
-                  </button>
-                  <button
-                    type="button"
-                    className="qw-button"
-                    aria-label={melange.enLecture ? "Mettre en pause" : "Reprendre la lecture"}
-                    onClick={() => setMelange((m) => basculerLecture(m))}
-                  >
-                    <Icone traces={melange.enLecture ? PICTO_PAUSE : PICTO_LECTURE} />
-                  </button>
-                </div>
-              )}
             </li>
           );
         })}
