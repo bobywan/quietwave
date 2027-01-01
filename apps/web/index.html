@@ -4,34 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#1f5d6c" />
+    <meta name="theme-color" content="#8E2DE2" />
     <link rel="icon" href="/icones/icon-192.png" />
     <link rel="apple-touch-icon" href="/icones/icon-192.png" />
     <title>QuietWave</title>
     <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+      }
       /* Écran de chargement : visible le temps que le JavaScript arrive, avant React. */
-      .chargement {
+      .loading {
         min-height: 100dvh;
         display: grid;
         place-content: center;
         justify-items: center;
-        gap: 1rem;
-        background: #1f5d6c;
-        color: #f0f8fa;
+        gap: 16px;
+        color: #ffffff;
         font-family: system-ui, sans-serif;
-      }
-      .chargement img {
-        width: 96px;
-        height: 96px;
-      }
-      .chargement p {
-        margin: 0;
+
+        img {
+          width: 96px;
+          height: 96px;
+        }
+
+        p {
+          margin: 0;
+        }
       }
     </style>
   </head>
   <body>
     <div id="racine">
-      <div class="chargement" role="status">
+      <div class="loading" role="status">
         <img src="/icones/icon-192.png" alt="" width="96" height="96" />
         <p>Chargement…</p>
       </div>
