@@ -103,10 +103,6 @@ body {
   transition: opacity 0.2s ease;
   cursor: pointer;
 
-  &:disabled {
-    cursor: default;
-  }
-
   svg {
     display: block;
     width: 88px;
@@ -140,8 +136,6 @@ body {
   display: flex;
   gap: 8px;
   padding: 8px;
-  border-radius: 8px;
-  background: #4A00E0;
 }
 
 .qw-button {

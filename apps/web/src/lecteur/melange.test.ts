@@ -14,8 +14,16 @@ describe("basculerSon", () => {
     expect(basculerSon(MELANGE_VIDE, "vent", 3).sons).toEqual({ vent: 1 });
   });
 
-  it("ne change rien sur un son déjà actif", () => {
-    expect(basculerSon(pluie, "pluie")).toBe(pluie);
+  it("désactive un son déjà actif et coupe la lecture s'il était seul", () => {
+    const m = basculerSon(pluie, "pluie");
+    expect(m.sons).toEqual({});
+    expect(m.enLecture).toBe(false);
+  });
+
+  it("ne désactive que le son cliqué", () => {
+    const deux = basculerSon(reglerSon(pluie, "vent", 0.3), "pluie");
+    expect(deux.sons).toEqual({ vent: 0.3 });
+    expect(deux.enLecture).toBe(true);
   });
 
   it("ne modifie pas le mélange reçu", () => {

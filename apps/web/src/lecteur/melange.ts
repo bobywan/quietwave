@@ -9,9 +9,9 @@ export const MELANGE_VIDE: Melange = { enLecture: false, volumeGeneral: 1, sons:
 // La comparaison écarte aussi NaN, que Web Audio refuse.
 const borner = (volume: number): number => (volume > 0 ? Math.min(volume, 1) : 0);
 
-// Activer un son (clic sur son icône) : il démarre à volumeDefaut et lance la lecture. Sans effet s'il est déjà actif.
+// Clic sur l'icône d'un son : l'active à volumeDefaut (et lance la lecture), ou le désactive s'il l'est déjà.
 export function basculerSon(m: Melange, id: string, volumeDefaut = 0.5): Melange {
-  if (id in m.sons) return m;
+  if (id in m.sons) return reglerSon(m, id, 0);
   return { ...m, enLecture: true, sons: { ...m.sons, [id]: borner(volumeDefaut) } };
 }
 

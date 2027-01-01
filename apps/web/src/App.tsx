@@ -110,8 +110,7 @@ export function App() {
               <button
                 type="button"
                 className="qw-icon"
-                aria-label={`Activer : ${son.nom}`}
-                disabled={actif}
+                aria-label={`${actif ? "Désactiver" : "Activer"} : ${son.nom}`}
                 onClick={() => setMelange((m) => basculerSon(m, son.id))}
               >
                 {son.icone}
