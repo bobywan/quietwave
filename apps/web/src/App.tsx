@@ -14,7 +14,7 @@ import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
 import { Icone, SONS } from "./sons";
 import { creerSortieMedia } from "./sortieMedia";
-import { ecouterBasculer } from "./tauri";
+import { ecouterBasculer, estBureau } from "./tauri";
 
 // Dernière version publiée (dmg, exe) : la page des releases liste les deux systèmes.
 const TELECHARGEMENT = "https://github.com/bobywan/quietwave/releases/latest";
@@ -170,24 +170,26 @@ export function App() {
         })}
       </ul>
 
-      <section className="qw-downloads" aria-labelledby="qw-downloads-title">
-        <h2 id="qw-downloads-title" className="qw-downloads-title">
-          Télécharger l'application
-        </h2>
-        <ul className="qw-downloads-list">
-          {TELECHARGEMENTS.map((cible) => (
-            <li key={cible.plateforme}>
-              <a className="qw-download" href={TELECHARGEMENT} rel="noreferrer">
-                <Icone traces={PICTO_TELECHARGER} />
-                <span>
-                  Pour {cible.plateforme}
-                  <span className="qw-download-detail">{cible.detail}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {!estBureau() && (
+        <section className="qw-downloads" aria-labelledby="qw-downloads-title">
+          <h2 id="qw-downloads-title" className="qw-downloads-title">
+            Télécharger l'application
+          </h2>
+          <ul className="qw-downloads-list">
+            {TELECHARGEMENTS.map((cible) => (
+              <li key={cible.plateforme}>
+                <a className="qw-download" href={TELECHARGEMENT} rel="noreferrer">
+                  <Icone traces={PICTO_TELECHARGER} />
+                  <span>
+                    Pour {cible.plateforme}
+                    <span className="qw-download-detail">{cible.detail}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="qw-footer">
         <span>
