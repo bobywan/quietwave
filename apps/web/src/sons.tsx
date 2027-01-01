@@ -4,9 +4,9 @@ import type { Son } from "./lecteur";
 const url = (fichier: string) => `${import.meta.env.BASE_URL}sons/${fichier}.m4a`;
 
 // Icônes Heroicons (style outline, 24 px), tracés copiés depuis heroicons.com.
-function Icone({ traces }: { traces: string[] }) {
+export function Icone({ traces }: { traces: string[] }) {
   return (
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
       {traces.map((d) => (
         <path key={d} strokeLinecap="round" strokeLinejoin="round" d={d} />
       ))}

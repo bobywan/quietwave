@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { basculerLecture, creerMoteur, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
+import { basculerLecture, basculerSon, basculerSourdine, creerMoteur, estActif, MELANGE_VIDE, reglerSon, type Melange } from "./lecteur";
 import "./app.css";
 import { brancherMediaSession, signalerLecture } from "./mediaSession";
-import { chargerMelange, enregistrerMelange, stockageLocal } from "./persistance";
-import { SONS } from "./sons";
+import { Icone, SONS } from "./sons";
 import { creerSortieMedia } from "./sortieMedia";
 import { ecouterBasculer } from "./tauri";
 
+// Tracés Heroicons (style outline, 24 px) des pictos de contrôle.
+const PICTO_SON = ["M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"];
+const PICTO_SON_COUPE = ["M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"];
+const PICTO_LECTURE = ["M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"];
+const PICTO_PAUSE = ["M15.75 5.25v13.5m-7.5-13.5v13.5"];
+
 export function App() {
-  const [melange, setMelange] = useState<Melange>(() => {
-    const stockage = stockageLocal();
-    const lu = stockage ? chargerMelange(stockage) : MELANGE_VIDE;
-    // Pas de volume général dans l'interface : chaque son règle seul son volume.
-    return { ...lu, volumeGeneral: 1 };
-  });
+  const [melange, setMelange] = useState<Melange>(MELANGE_VIDE);
   const [erreur, setErreur] = useState("");
   const moteur = useRef<ReturnType<typeof creerMoteur> | null>(null);
   const element = useRef<HTMLAudioElement | null>(null);
@@ -32,8 +32,6 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const stockage = stockageLocal();
-    if (stockage) enregistrerMelange(stockage, melange);
     moteur.current?.appliquer(melange).then(
       () => setErreur(""),
       () => setErreur("Un son n'a pas pu être chargé. Vérifiez la connexion, puis réessayez."),
@@ -85,10 +83,20 @@ export function App() {
 
       <ul className="qw-sounds">
         {SONS.map((son) => {
-          const pourcent = Math.round((melange.sons[son.id] ?? 0) * 100);
+          const actif = estActif(melange, son.id);
+          const coupe = son.id in melange.sourdines;
+          const pourcent = Math.round((melange.sons[son.id] ?? melange.sourdines[son.id] ?? 0) * 100);
           return (
-            <li key={son.id} className="qw-sound" data-active={melange.enLecture && pourcent > 0}>
-              <span className="qw-icon">{son.icone}</span>
+            <li key={son.id} className="qw-sound" data-active={melange.enLecture && actif && !coupe}>
+              <button
+                type="button"
+                className="qw-icon"
+                aria-label={`Activer : ${son.nom}`}
+                disabled={actif}
+                onClick={() => setMelange((m) => basculerSon(m, son.id))}
+              >
+                {son.icone}
+              </button>
 
               <input
                 className="qw-slider"
@@ -101,6 +109,27 @@ export function App() {
                 aria-valuetext={`${pourcent} %`}
                 onChange={(e) => regler(son.id, Number(e.target.value))}
               />
+
+              {actif && (
+                <div className="qw-controls">
+                  <button
+                    type="button"
+                    className="qw-button"
+                    aria-label={coupe ? `Réactiver ${son.nom}` : `Couper ${son.nom}`}
+                    onClick={() => setMelange((m) => basculerSourdine(m, son.id))}
+                  >
+                    <Icone traces={coupe ? PICTO_SON_COUPE : PICTO_SON} />
+                  </button>
+                  <button
+                    type="button"
+                    className="qw-button"
+                    aria-label={melange.enLecture ? "Mettre en pause" : "Reprendre la lecture"}
+                    onClick={() => setMelange((m) => basculerLecture(m))}
+                  >
+                    <Icone traces={melange.enLecture ? PICTO_PAUSE : PICTO_LECTURE} />
+                  </button>
+                </div>
+              )}
             </li>
           );
         })}
